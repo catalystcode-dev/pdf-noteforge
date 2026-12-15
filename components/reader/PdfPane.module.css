@@ -1,0 +1,20 @@
+.viewer {
+  /* What the viewer draws its bars, menus and panels with. */
+  --epdf-accent: var(--accent);
+  --epdf-background: var(--background);
+  --epdf-surface: var(--surface);
+  --epdf-surface-raised: light-dark(#fff, #262422);
+  --epdf-text: var(--ink);
+  --epdf-text-muted: var(--muted);
+  --epdf-border: var(--border);
+  --epdf-hover: light-dark(#eef1e8, #2e2c29);
+  --epdf-canvas: light-dark(#e9ece4, #1d1c1a);
+  height: 100%;
+}
+
+/* White paper turns black and black words grey, 80% of white, while blue stays blue and red stays red. */
+html[data-theme="dark"] .viewer {
+  --page-filter: invert(1) hue-rotate(180deg) brightness(0.8);
+  --epdf-page-background: transparent;
+  --epdf-text-selection: rgb(60 140 100 / 0.4);
+}

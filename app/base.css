@@ -1,0 +1,130 @@
+/*
+ * The colours of the app. The dark theme is for reading at night: dark grey with a little warmth instead of black, and off-white words.
+ */
+:root {
+  --background: light-dark(#f8f7f3, #151413);
+  --foreground: light-dark(#20362a, #dad6d0);
+  --ink: light-dark(#17281f, #eeeae4);
+  --surface: light-dark(#fffefa, #1d1c1a);
+  --surface-subtle: light-dark(#eef1e8, #262422);
+  --muted: light-dark(#5f6b61, #a39e97);
+  --border: light-dark(#dce2d7, #34312e);
+  --border-strong: light-dark(#c3ccbd, #4b4743);
+  --accent: light-dark(#246046, #add6b3);
+  --accent-hover: light-dark(#1a4a35, #c8e6cc);
+  --accent-soft: light-dark(#e8efe4, #263b2c);
+  --on-accent: light-dark(#fffefa, #10231a);
+  --warm: light-dark(#a84e27, #eaa37d);
+  --warm-soft: light-dark(#f5e6da, #3a2a1f);
+  --warm-border: light-dark(#e6c6b2, #6a4a38);
+  --warm-ink: light-dark(#7a3517, #f3c9b0);
+  --code-surface: light-dark(#18271e, #100f0e);
+  --code-foreground: #e9eee5;
+  --shadow:
+    0 1px 2px light-dark(rgb(24 39 30 / 0.06), rgb(0 0 0 / 0.3)),
+    0 10px 30px -18px light-dark(rgb(24 39 30 / 0.35), rgb(0 0 0 / 0.7));
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --font-body: "Avenir Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* `light-dark()` goes by this. `lib/theme.ts` writes the theme here. */
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .when-light,
+html:not([data-theme="dark"]) .when-dark {
+  display: none;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font: 400 15px/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading), Georgia, serif;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
