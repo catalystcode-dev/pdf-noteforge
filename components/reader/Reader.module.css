@@ -1,0 +1,69 @@
+.panes {
+  flex: 1;
+  min-height: 0;
+}
+
+.separator {
+  position: relative;
+  width: 1px;
+  background: var(--border);
+  outline: none;
+}
+
+/* A wider strip than it looks, so it's easy to grab. */
+.separator::after {
+  position: absolute;
+  inset: 0 -4px;
+  z-index: 2;
+  content: "";
+}
+
+.separator:hover::after,
+.separator[data-separator="active"]::after,
+.separator:focus-visible::after {
+  background: light-dark(rgb(36 96 70 / 0.25), rgb(173 214 179 / 0.3));
+}
+
+/* Still there to drag a closed pane open again, but not a line on its own. */
+.closed {
+  background: none;
+}
+
+/*
+ * The notes and the chat take turns in the pane beside the PDF. The one not shown is only hidden:
+ * what's in it stays, even where it was scrolled to, and an answer goes on being written.
+ */
+.beside {
+  position: relative;
+  height: 100%;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.away {
+  visibility: hidden;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.notesBody {
+  flex: 1;
+  min-height: 0;
+}
+
+.hidden {
+  display: none;
+}
+
+.loading {
+  padding: 24px;
+  color: var(--muted);
+}

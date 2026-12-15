@@ -1,0 +1,11 @@
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# Your PDFs, notes, chats and API keys. Never commit these.
+data/
+.env*
+!.env.example
+
+.DS_Store

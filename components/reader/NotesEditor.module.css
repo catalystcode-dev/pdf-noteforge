@@ -1,0 +1,154 @@
+.editor {
+  --accentBase: var(--surface);
+  --accentBg: var(--accent-soft);
+  --accentBorder: var(--border-strong);
+  --accentSolid: var(--accent);
+  --accentText: var(--accent);
+  --baseBase: var(--surface);
+  --baseBgSubtle: var(--surface);
+  --baseBg: var(--surface-subtle);
+  --baseBgHover: var(--accent-soft);
+  --baseBorder: var(--border);
+  --baseText: var(--foreground);
+  --baseTextContrast: var(--ink);
+  --font-body: "Avenir Next", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: var(--foreground);
+}
+
+/* The editor is made for white paper. These are the rest of its colours, for the dark theme. */
+html[data-theme="dark"] .editor {
+  --accentBgActive: var(--border-strong);
+  --accentLine: var(--border);
+  --accentSolidHover: var(--accent-hover);
+  --basePageBg: var(--surface-subtle);
+  --baseBgActive: var(--border);
+  --baseLine: var(--border-strong);
+  --baseBorderHover: #8a857f;
+  --baseSolid: var(--muted);
+  --baseSolidHover: var(--muted);
+  --error-color: var(--warm);
+}
+
+html[data-theme="dark"] .editor :global(:is(.cm-editor, .cm-gutters)) {
+  background: none;
+  color: var(--foreground);
+}
+
+html[data-theme="dark"] .editor :global(.cm-content) {
+  caret-color: var(--ink);
+}
+
+html[data-theme="dark"] .editor :global(.cm-cursor) {
+  border-color: var(--ink);
+}
+
+html[data-theme="dark"] .editor :global(:is(.cm-activeLine, .cm-activeLineGutter)) {
+  background: rgb(173 214 179 / 0.07);
+}
+
+html[data-theme="dark"] .editor :global(:is(.cm-selectionBackground, .cm-selectionMatch, .cm-matchingBracket, .cm-content ::selection)) {
+  background: var(--border);
+}
+
+html[data-theme="dark"] .editor :global(.cm-searchMatch-selected) {
+  background: #6b5710;
+}
+
+html[data-theme="dark"] .editor :global(:is(.cm-panels, .cm-tooltip)) {
+  border-color: var(--border);
+  background: var(--surface-subtle);
+  color: var(--foreground);
+}
+
+.editor :global(.mdxeditor-toolbar) {
+  flex: none;
+  flex-wrap: wrap;
+  row-gap: 2px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+}
+
+.editor :global(.mdxeditor-root-contenteditable) {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* The placeholder is drawn over the text and would run past the edge on one line. */
+.editor :global([class*="placeholder"]) {
+  right: 0;
+  color: var(--muted);
+  white-space: normal;
+}
+
+.content {
+  min-height: 100%;
+  padding: 18px 20px 60px;
+  color: var(--foreground);
+  font: 400 15px/1.6 var(--font-body);
+}
+
+.content h1,
+.content h2,
+.content h3 {
+  margin: 1.2em 0 0.4em;
+}
+
+.content h1:first-child,
+.content h2:first-child,
+.content h3:first-child {
+  margin-top: 0;
+}
+
+.content h1 {
+  font-size: 24px;
+}
+
+.content h2 {
+  font-size: 19px;
+}
+
+.content h3 {
+  font-size: 16px;
+}
+
+.content p {
+  margin: 0 0 0.8em;
+}
+
+.content ul,
+.content ol {
+  margin: 0 0 0.8em;
+  padding-left: 1.4em;
+}
+
+.content ul {
+  list-style: disc;
+}
+
+.content ol {
+  list-style: decimal;
+}
+
+.content blockquote {
+  margin: 0 0 0.8em;
+  padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.content a {
+  color: var(--accent);
+}
+
+.content mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: light-dark(#fde047, #6b5710);
+  color: inherit;
+}

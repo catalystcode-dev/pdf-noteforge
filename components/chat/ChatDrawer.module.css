@@ -1,0 +1,84 @@
+.drawer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--surface);
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  min-height: 46px;
+  padding: 6px 8px 6px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chats {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+}
+
+.chats:hover {
+  background: var(--surface-subtle);
+}
+
+.strip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-size: 13.5px;
+}
+
+.strip p {
+  flex: 1;
+}
+
+.strip label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The list of languages, and next to it the field for one that isn't in the list. */
+.translate {
+  flex-wrap: wrap;
+}
+
+.translate select,
+.translate input {
+  flex: 1 1 130px;
+  min-width: 0;
+}
+
+.padded {
+  padding: 12px 14px 0;
+}
+
+.noKey {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  margin: auto;
+  padding: 24px;
+  color: var(--muted);
+  font-size: 14.5px;
+  text-align: center;
+}
+
+.noKey p {
+  max-width: 290px;
+}
