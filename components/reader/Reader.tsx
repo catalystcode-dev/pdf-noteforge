@@ -12,6 +12,7 @@ import { Button, cx } from "@/components/ui";
 import { useAutosave, type SaveState } from "@/components/useAutosave";
 import { Tabs, ToolGroup, ToolLabel, TopBar, Workspace } from "@/components/workspace";
 import type { DocumentInfo, Highlight, Notes } from "@/lib/documents.ts";
+import type { Explanation } from "@/lib/explanations.ts";
 import { besideFrom, panesFrom, type Beside, type Place, type Side } from "@/lib/last-view.ts";
 import { quoteForNotes } from "@/lib/markdown.ts";
 import { HighlightList } from "./HighlightList";
@@ -24,12 +25,18 @@ const NotesEditor = dynamic(() => import("./NotesEditor"), {
   loading: () => <p className={styles.loading}>Opening your notes…</p>,
 });
 
-type Props = { document: DocumentInfo; notes: Notes; highlights: Highlight[]; chat: ChatSetup };
+type Props = {
+  document: DocumentInfo;
+  notes: Notes;
+  highlights: Highlight[];
+  explanations: Explanation[];
+  chat: ChatSetup;
+};
 
 /** Sizes in percent. A closed pane is only hidden: what's in it stays. */
 const layoutOf = ({ open, width }: Beside): Layout => ({ pdf: open ? 100 - width : 100, beside: open ? width : 0 });
 
-export function Reader({ document, notes, highlights: savedHighlights, chat: chatSetup }: Props) {
+export function Reader({ document, notes, highlights: savedHighlights, explanations, chat: chatSetup }: Props) {
   const pdf = useRef<PdfHandle>(null);
   const chat = useRef<ChatHandle>(null);
   const group = useRef<GroupImperativeHandle>(null);
@@ -193,6 +200,7 @@ export function Reader({ document, notes, highlights: savedHighlights, chat: cha
             documentId={document.id}
             revision={document.revision}
             start={document.lastView}
+            explanations={explanations}
             onSelection={onSelection}
             onHighlights={setHighlights}
             onSaveState={setPdfSave}

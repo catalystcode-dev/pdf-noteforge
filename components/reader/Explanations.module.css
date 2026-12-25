@@ -1,0 +1,79 @@
+.tooltip,
+.box {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 12px 40px light-dark(rgb(24 39 30 / 0.2), rgb(0 0 0 / 0.6));
+}
+
+/* It comes a moment later, so nothing flashes when the pointer only passes by. */
+.tooltip {
+  width: max-content;
+  max-width: min(420px, calc(100vw - 16px));
+  max-height: 40vh;
+  padding: 11px 14px;
+  overflow-y: auto;
+  border-top: 3px solid var(--accent);
+  font-size: 13.5px;
+  animation: appear 0.12s 0.15s backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.tooltip p {
+  margin-top: 3px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A long sentence shows its beginning. */
+.words {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.box {
+  width: min(340px, calc(100vw - 16px));
+  padding: 12px;
+}
+
+.form {
+  display: grid;
+  gap: 8px;
+}
+
+.form textarea {
+  resize: none;
+}
+
+/* Nothing to save yet. */
+.form:invalid [type="submit"] {
+  opacity: 0.5;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+/* Away from the other two, so it isn't pressed by mistake. */
+.buttons > :nth-last-child(3) {
+  margin-right: auto;
+}

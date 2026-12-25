@@ -177,7 +177,7 @@ function DocumentCard({ document, onChanged, onProblem }: CardProps) {
 
         {mode === "delete" && (
           <div className={styles.confirm}>
-            <p>Delete this PDF with its highlights, notes and chats?</p>
+            <p>Delete this PDF with its highlights, notes, explanations and chats?</p>
             <div className={styles.actions}>
               <Button small look="danger" busy={busy} onClick={() => void change({ method: "DELETE" })}>
                 Delete

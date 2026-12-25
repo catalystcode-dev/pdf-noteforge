@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Reader } from "@/components/reader/Reader";
 import { WHOLE_TEXT_CHARS } from "@/lib/ai/context.ts";
 import { listChats } from "@/lib/chats.ts";
-import { getDocument, getNotes, listHighlights, markOpened } from "@/lib/documents.ts";
+import { getDocument, getNotes, listExplanations, listHighlights, markOpened } from "@/lib/documents.ts";
 import { UserError } from "@/lib/errors.ts";
 import { getSettings, readyProviders } from "@/lib/settings.ts";
 
@@ -34,6 +34,7 @@ export default async function ReadPage({ params }: Props) {
       document={document}
       notes={getNotes(id)}
       highlights={listHighlights(id)}
+      explanations={listExplanations(id)}
       chat={{
         chats,
         open: chats.find((chat) => chat.id === lastChat)?.id ?? null,

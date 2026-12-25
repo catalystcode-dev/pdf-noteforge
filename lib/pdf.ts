@@ -10,7 +10,7 @@ import { oneLine } from "./markdown.ts";
  * of the computer.
  */
 type Engine = ReturnType<typeof localEngine>;
-type OpenDocument = Awaited<ReturnType<Engine["open"]>>;
+export type OpenDocument = Awaited<ReturnType<Engine["open"]>>;
 
 const shared = globalThis as typeof globalThis & { studioPdfEngine?: Engine };
 const engine = () => (shared.studioPdfEngine ??= localEngine({ runtime: { prefer: "wasm" } }));
@@ -90,7 +90,7 @@ export function readPdfMarks(bytes: Uint8Array): Promise<{ pageCount: number; ma
   });
 }
 
-type PageRef = Parameters<OpenDocument["page"]>[0];
+export type PageRef = Parameters<OpenDocument["page"]>[0];
 
 async function drawCover(doc: OpenDocument, page: PageRef): Promise<Uint8Array> {
   const image = await doc.page(page).render.image({ viewport: { kind: "width", width: 480 } });
