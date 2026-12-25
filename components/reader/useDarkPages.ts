@@ -5,14 +5,13 @@ import { useCallback, useEffect, useRef } from "react";
 import { request } from "@/components/client";
 import { isDark, useDark } from "@/components/theme";
 import type { Box } from "@/lib/pictures.ts";
+import { PAGE, pageIndexOf } from "./pages";
 
 /*
  * In the dark theme, a layer over every page turns white paper dark, with everything that's marked
  * on it. This cuts holes in that layer: a photo would look like a negative, and what is dark already
  * would turn white.
  */
-
-const PAGE = '[style*="--epdf-page-background"]';
 
 /**
  * For inside the viewer, which keeps the app's own styles out. `PdfPane.module.css` sets the filter.
@@ -72,7 +71,7 @@ export function useDarkPages(documentId: string) {
   const start = useCallback((viewer: Viewer, inside: ShadowRoot) => {
     const cut = (page: HTMLElement) => {
       const picture = page.querySelector<HTMLImageElement>(":scope > img");
-      if (picture?.naturalWidth) cutHoles(page, picture, photos.current?.[indexOf(viewer, page)] ?? []);
+      if (picture?.naturalWidth) cutHoles(page, picture, photos.current?.[pageIndexOf(viewer, page)] ?? []);
     };
     cutAll.current = () => inside.querySelectorAll<HTMLElement>(PAGE).forEach(cut);
     const drawn = (event: Event) => {
@@ -83,13 +82,6 @@ export function useDarkPages(documentId: string) {
   }, []);
 
   return { dark, start };
-}
-
-/** Which page it is, counted from 0. The viewer draws the pages in the order of its list. */
-function indexOf(viewer: Viewer, page: HTMLElement): number {
-  const place = page.parentElement!;
-  const stage = viewer.tryGet(page.closest('[role="listbox"]') ? "thumbnails" : "stage");
-  return stage?.listVisiblePages()[[...place.parentElement!.children].indexOf(place)]?.pageIndex ?? -1;
 }
 
 /** Leaves a page's photos as they are, or all of a page that is dark itself. */

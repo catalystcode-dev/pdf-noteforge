@@ -119,6 +119,16 @@ export const MIGRATIONS = [
   UPDATE chats SET place = json_set(place, '$.viewpoint.zoom', json('{"mode":"fit-width"}'))
     WHERE json_type(place, '$.viewpoint.zoom') IS NOT NULL;
   `,
+  // What the reader wrote about words of a PDF. `key` is the words without their capitals.
+  `
+  CREATE TABLE explanations (
+    document_id TEXT NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+    key TEXT NOT NULL,
+    words TEXT NOT NULL,
+    text TEXT NOT NULL,
+    PRIMARY KEY (document_id, key)
+  );
+  `,
 ];
 
 function open(): DatabaseSync {

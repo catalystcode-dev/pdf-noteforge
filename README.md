@@ -36,6 +36,7 @@ Built by [catalystcode.dev](https://catalystcode.dev).
 
 - A Markdown notes editor right next to the PDF, one set of notes for each PDF.
 - Copy selected text into your notes, or add an AI answer to them with one click.
+- Write your own explanation of a word or a sentence. Then point at those words anywhere in the PDF to read it.
 
 **Ask AI (chat with your PDF)**
 
@@ -82,14 +83,15 @@ The PDF reader, the highlighter and the notes work without a key. For AI, open *
 
 1. **Add.** Drop a PDF on the home page.
 2. **Mark.** Select text to highlight it, copy it into your notes, or ask AI about it.
-3. **Ask.** Type a question in the chat, or select text and choose Explain, Translate or Ask AI. **Add to notes** puts an answer into your notes.
-4. **Keep.** **PDF with highlights** downloads the PDF with your marks in it.
+3. **Explain in your own words.** Select a word or a sentence, choose **Add explanation** and write about it. From then on, pointing at those words shows it, wherever the PDF uses them.
+4. **Ask.** Type a question in the chat, or select text and choose Explain, Translate or Ask AI. **Add to notes** puts an answer into your notes.
+5. **Keep.** **PDF with highlights** downloads the PDF with your marks in it.
 
 An AI makes mistakes. Check what matters in the PDF itself.
 
 ## Privacy and your data
 
-- Everything is in the folder `data`: PDFs, notes, chats and API keys. Settings shows where the folder is on your computer. To keep it somewhere else, see `.env.example`.
+- Everything is in the folder `data`: PDFs, notes, explanations, chats and API keys. Settings shows where the folder is on your computer. To keep it somewhere else, see `.env.example`.
 - **Back up `data`, and never share it or put it on GitHub.** Git already leaves it out.
 - What goes to the AI company: your question, the parts of the PDF that fit it (or the whole PDF, if you choose that), and your notes if you tick them. Nothing goes anywhere else.
 - The app answers only on `127.0.0.1`, so other computers can't reach it. It is made for one person on one computer, and has no login.
@@ -126,7 +128,7 @@ Nothing in the app is tied to one computer: it finds its own folder each time it
 2. There, install Node.js 22.18 or newer from <https://nodejs.org>. Ubuntu's own `nodejs` package may be too old: `node -v` shows the version.
 3. Run `./start.sh`. It sees that the folder came from another computer, and installs and builds the app again for this one. That takes a minute or two and needs the internet.
 
-- Your PDFs, notes, chats and saved keys come along in `data`, and so do the Translate language and the models you chose. To pass the app on without them, leave out `data`, and `.env.local` if you made one.
+- Your PDFs, notes, explanations, chats and saved keys come along in `data`, and so do the Translate language and the models you chose. To pass the app on without them, leave out `data`, and `.env.local` if you made one.
 - `node_modules` and `.next` are big and are made again anyway, so the copy can leave them out.
 
 ## Good to know
@@ -134,6 +136,7 @@ Nothing in the app is tied to one computer: it finds its own folder each time it
 - Every chat keeps its own place in the PDF, so when you pick another chat, the PDF goes to where you were with it.
 - The pages of a PDF are as wide as their pane. Drag the edge of the pane to make them bigger or smaller. A zoom you choose yourself stays as long as the page fits the pane.
 - Notes and Ask AI are tabs: one of them is next to the PDF, and switching keeps the PDF as it is. Click the one that's open to give the PDF the whole width. Adding an answer to your notes keeps you in the chat.
+- **Add explanation** puts a dashed line under the words, wherever the PDF uses them. It goes by whole words, and capitals don't matter: what you write about “owner” also shows on “Owner”, but not on “ownership”. To change or delete it, select the words again and choose the same button. The words have to be on one page. Explanations stay in the app, so a PDF you download doesn't have them.
 - **Dark mode:** the button is at the bottom of the menu, and at the top while you read. It changes only the screen: the file and a print stay as they are. Until you choose, the app is light or dark like your computer, and in Settings you can go back to that.
 - If Claude declines a question, another Claude model may answer it instead. The answer then says which one.
 - **Translate** asks for the language the first time, and then keeps it. Change it in Settings, where “Another language…” takes one that is missing from the list.

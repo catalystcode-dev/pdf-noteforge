@@ -1,28 +1,40 @@
 "use client";
 
+import { localEngine } from "@embedpdf/engine";
 import { PDFViewer, type Viewer, type ViewerConfig } from "@embedpdf/viewer-react";
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
 import { request } from "@/components/client";
 import { useAutosave, type SaveState } from "@/components/useAutosave";
 import type { Highlight } from "@/lib/documents.ts";
+import type { Explanation } from "@/lib/explanations.ts";
 import { HIGHLIGHT_COLORS } from "@/lib/highlight-colors.ts";
 import type { LastView, Place } from "@/lib/last-view.ts";
+import type { OpenDocument } from "@/lib/pdf.ts";
+import { Explanations, type ExplanationsHandle, type OpenViewer } from "./Explanations";
 import styles from "./PdfPane.module.css";
 import { DARK_PAGES, useDarkPages } from "./useDarkPages";
+import { WORD_MARKS } from "./wordMarks";
 
 /** Text the reader selected, and the pages it's on (counted from 1). */
 export type Selected = { text: string; pages: number[] };
 export type SelectionAction = "explain" | "translate" | "ask" | "note";
+/** `explanation` stays here in the PDF. */
+type BarAction = SelectionAction | "explanation";
 
-type Actions = { onSelection: (action: SelectionAction, selected: Selected) => void };
+type Actions = { onSelection: (action: BarAction, selected: Selected) => void };
 
 const CIRCLE = "M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16z";
 
-const SELECTION_ACTIONS: { action: SelectionAction; label: string; icon: string[] }[] = [
+const SELECTION_ACTIONS: { action: BarAction; label: string; icon: string[] }[] = [
   {
     action: "explain",
     label: "Explain",
     icon: ["M9 18h6", "M10 21h4", "M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.2 1.1 2.2h5c0-1 .5-1.7 1.1-2.2A6 6 0 0 0 12 3z"],
+  },
+  {
+    action: "explanation",
+    label: "Add explanation",
+    icon: ["M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z", "M12 7v6", "M9 10h6"],
   },
   { action: "translate", label: "Translate", icon: ["M5 8l6 6", "M4 14l6-6 2-3", "M2 5h12", "M7 2h1", "M22 22l-5-10-5 10", "M14 18h6"] },
   { action: "ask", label: "Ask AI", icon: ["M7.9 20A9 9 0 1 0 4 16.1L2 22z"] },
@@ -35,13 +47,17 @@ const WORDS = SELECTION_ACTIONS.map(({ label }) => {
   return `${button} > svg { display: none } ${button}::after { content: "${label}"; padding: 0 2px; font-size: 13px; font-weight: 600; white-space: nowrap }`;
 }).join("\n");
 
+/** In a narrow pane, that bar goes on in a second line. */
+const SECOND_LINE =
+  'div:has(> [part~="toolbar-selection"]) { max-width: calc(100% - 24px) } [part~="toolbar-selection"] { flex-wrap: wrap }';
+
 /** Pages fit the pane, so there's nothing to scroll sideways. After zooming in by hand, a trackpad or the hand tool does it. */
 const NO_SIDEWAYS_BAR = '[data-embedpdf-scrollbar][aria-orientation="horizontal"] { display: none }';
 
 /** The viewer keeps the app's styles out, so ours go inside. Not as an adopted sheet: with a new theme, the viewer drops those. */
 function addStyles(inside: ShadowRoot) {
   const style = document.createElement("style");
-  style.textContent = [WORDS, NO_SIDEWAYS_BAR, DARK_PAGES].join("\n");
+  style.textContent = [WORDS, SECOND_LINE, NO_SIDEWAYS_BAR, DARK_PAGES, WORD_MARKS].join("\n");
   inside.append(style);
 }
 
@@ -49,7 +65,9 @@ const selectionCommand = ({ action, label }: (typeof SELECTION_ACTIONS)[number])
   id: `studio:${action}`,
   icon: `studio-${action}`,
   label,
-  enabled: ({ get }) => get("selection").hasSelection(),
+  // An explanation is looked up page by page, so its words can't go on over the next one.
+  enabled: ({ get }) =>
+    action === "explanation" ? get("selection").listSelectedPages().length === 1 : get("selection").hasSelection(),
   run: async ({ get, viewer, appState }) => {
     const selection = get("selection");
     const pages = selection.listSelectedPages().map((page) => viewer.documents.getPageIndex(page) + 1);
@@ -125,6 +143,21 @@ const configFor = ({ place, display }: LastView): ViewerConfig<Actions> => ({
   },
 });
 
+/**
+ * The viewer's own engine, which also hands out the PDF it opens. The viewer itself only searches
+ * the whole PDF, and an explanation needs the words of one page.
+ */
+function engineWith(onOpen: (pdf: OpenDocument) => void) {
+  const engine = localEngine();
+  const open = engine.open.bind(engine);
+  engine.open = (input, options) => {
+    const opening = open(input, options);
+    opening.then(onOpen, () => {}); // The viewer says what went wrong.
+    return opening;
+  };
+  return engine;
+}
+
 /** Makes the pages as wide as the pane. The spot stays the same. */
 function fitWidth(viewer: Viewer) {
   const stage = viewer.get("stage");
@@ -161,7 +194,8 @@ type Props = {
   revision: number;
   /** How the PDF was left last time. */
   start: LastView;
-  onSelection: Actions["onSelection"];
+  explanations: Explanation[];
+  onSelection: (action: SelectionAction, selected: Selected) => void;
   onHighlights: (highlights: Highlight[]) => void;
   onSaveState: (state: SaveState) => void;
   /** Called at every scroll, zoom or other change of what shows. */
@@ -169,12 +203,18 @@ type Props = {
   ref: Ref<PdfHandle>;
 };
 
-export function PdfPane({ documentId, revision, start, onSelection, onHighlights, onSaveState, onMove, ref }: Props) {
+export function PdfPane({ documentId, revision, start, explanations, onSelection, onHighlights, onSaveState, onMove, ref }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const viewer = useRef<Viewer | null>(null);
   const shows = useRef(false);
+  const pdf = useRef<OpenDocument | null>(null);
+  const [open, setOpen] = useState<OpenViewer | null>(null);
+  const explaining = useRef<ExplanationsHandle>(null);
   // Stays the same, so the viewer never restarts. What changes goes in through `appState`.
-  const [config] = useState(() => configFor(start));
+  const [config] = useState(() => ({
+    ...configFor(start),
+    engine: () => engineWith((opened) => (pdf.current = opened)),
+  }));
   const savedRevision = useRef(revision);
   const file = `/api/documents/${documentId}/file`;
 
@@ -225,6 +265,7 @@ export function PdfPane({ documentId, revision, start, onSelection, onHighlights
         startDarkPages(ready, inside);
       }
       ready.documents.onOpened(() => {
+        if (inside && pdf.current) setOpen({ viewer: ready, inside, pdf: pdf.current });
         const stage = ready.get("stage");
         if (start.place) goTo(ready, start.place);
         else {
@@ -251,11 +292,20 @@ export function PdfPane({ documentId, revision, start, onSelection, onHighlights
     [],
   );
 
-  const appState = useMemo(() => ({ onSelection }), [onSelection]);
+  const appState = useMemo<Actions>(
+    () => ({
+      onSelection: (action, selected) => {
+        if (action === "explanation") void explaining.current?.write(selected.text);
+        else onSelection(action, selected);
+      },
+    }),
+    [onSelection],
+  );
 
   return (
     <div ref={container} className={styles.viewer}>
       <PDFViewer {...config} src={file} appState={appState} theme={dark ? "dark" : "light"} onReady={onReady} style={{ height: "100%" }} />
+      {open && <Explanations ref={explaining} documentId={documentId} saved={explanations} open={open} />}
     </div>
   );
 }

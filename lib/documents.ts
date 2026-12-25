@@ -5,6 +5,7 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { all, one, run, transaction } from "./db.ts";
 import { notFound, UserError } from "./errors.ts";
+import { keyOf, type Explanation } from "./explanations.ts";
 import { checkId, newId } from "./ids.ts";
 import type { LastView } from "./last-view.ts";
 import { dataPath } from "./paths.ts";
@@ -263,7 +264,7 @@ export function markOpened(id: string): void {
   run("UPDATE documents SET opened_at = ? WHERE id = ?", Date.now(), checkId(id));
 }
 
-/** Deletes the PDF, its notes, highlights and chats. */
+/** Deletes the PDF, its notes, highlights, explanations and chats. */
 export async function deleteDocument(id: string): Promise<void> {
   getDocument(id);
   run("DELETE FROM documents WHERE id = ?", id);
@@ -291,6 +292,28 @@ export function saveNotes(id: string, text: string, revision: number): number {
   if (text.length > MAX_NOTES_CHARS) throw new UserError("These notes are too long to save.", 413);
   run("UPDATE documents SET notes = ?, notes_revision = ? WHERE id = ?", text, revision + 1, id);
   return revision + 1;
+}
+
+export function listExplanations(id: string): Explanation[] {
+  return all<Explanation>("SELECT words, text FROM explanations WHERE document_id = ? ORDER BY key", checkId(id));
+}
+
+/** Keeps what's written about some words, in place of what was there. An empty text deletes it. */
+export function saveExplanation(id: string, { words, text }: Explanation): void {
+  getDocument(id);
+  const key = keyOf(words);
+  if (text.trim()) {
+    run(
+      `INSERT INTO explanations (document_id, key, words, text) VALUES (?, ?, ?, ?)
+       ON CONFLICT (document_id, key) DO UPDATE SET text = excluded.text`,
+      id,
+      key,
+      words,
+      text.trim(),
+    );
+  } else {
+    run("DELETE FROM explanations WHERE document_id = ? AND key = ?", id, key);
+  }
 }
 
 export function getPages(id: string, pages?: number[]): { page: number; text: string }[] {
