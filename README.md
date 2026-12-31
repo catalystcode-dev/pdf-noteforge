@@ -14,7 +14,7 @@ Built by [catalystcode.dev](https://catalystcode.dev).
 ## Why PDF Noteforge
 
 - **Free and open source.** Clone it and run it on your own computer. You don't have to pay for an online "chat with PDF" tool.
-- **Private.** PDFs, notes and chats are saved only on your computer. Only when you ask AI, your question and the pages it needs go to the AI company whose key you added.
+- **Private.** PDFs, notes and chats are saved only on your computer. Only when you ask AI, your question and text from the PDF go to the AI company whose key you added.
 - **Made for study and research.** The PDF, your notes and the AI chat are side by side, and every answer names the pages it comes from.
 - **Your choice of AI.** Use your own API key from Claude, ChatGPT, Gemini or Groq. Gemini and Groq can be used for free, within limits.
 - **Next: AI on your own computer.** The next version will add local models, such as Ollama. Asking AI will then be fully private, offline and free.
@@ -93,7 +93,7 @@ An AI makes mistakes. Check what matters in the PDF itself.
 
 - Everything is in the folder `data`: PDFs, notes, explanations, chats and API keys. Settings shows where the folder is on your computer. To keep it somewhere else, see `.env.example`.
 - **Back up `data`, and never share it or put it on GitHub.** Git already leaves it out.
-- What goes to the AI company: your question, the parts of the PDF that fit it (or the whole PDF, if you choose that), and your notes if you tick them. Nothing goes anywhere else.
+- What goes to the AI company: your question, text from the PDF, and your notes if you tick them. For shorter PDFs that is usually all the text, and for longer ones the pages that fit your question best. For a scanned PDF, or if you choose it, the PDF file itself goes. Nothing goes anywhere else.
 - The app answers only on `127.0.0.1`, so other computers can't reach it. It is made for one person on one computer, and has no login.
 
 ## What's next

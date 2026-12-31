@@ -1,0 +1,54 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Anurag Dwivedi",
+    "email": "rk6583090@gmail.com",
+    "description": "Individual developer from India with more than 8 years of professional software development experience. I have a full-time job and build open source tools in my own time, published as catalystcode-dev: PDF Noteforge (a PDF reader with notes and AI chat), SFTP Esy (an SFTP extension for VS Code) and PDFGraph (an offline PDF compressor written in Rust). All are MIT-licensed.",
+    "webpageUrl": {
+      "url": "https://github.com/catalystcode-dev",
+      "wellKnown": "https://github.com/catalystcode-dev/pdf-noteforge/blob/main/.well-known/funding-manifest-urls"
+    }
+  },
+  "projects": [
+    {
+      "guid": "pdf-noteforge",
+      "name": "PDF Noteforge",
+      "description": "PDF Noteforge is a free PDF reader for students and researchers. The PDF, your notes and an AI chat sit side by side, and AI answers link to the pages they came from, so you can check them against the source.\n\nIt runs on your own computer, with no account. PDFs, notes and chats are saved only there. Reading, highlighting and notes work without AI or the internet. For AI you use your own key from Claude, ChatGPT, Gemini or Groq, and your question and text from the PDF go to that company: usually all of it for shorter PDFs, and the best-matching pages for longer ones.\n\nToday it has highlights in four colours, Markdown notes for each PDF, your own explanations shown wherever a word appears, and translation. It can also ask AI about scanned PDFs.\n\nIt was first released in December 2026 and is built by one person. It does not have a measured user base yet. Because it runs on the user's own computer, there are no servers to pay for after the grant ends.",
+      "webpageUrl": {
+        "url": "https://github.com/catalystcode-dev/pdf-noteforge",
+        "wellKnown": "https://github.com/catalystcode-dev/pdf-noteforge/blob/main/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/catalystcode-dev/pdf-noteforge",
+        "wellKnown": "https://github.com/catalystcode-dev/pdf-noteforge/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:MIT"],
+      "tags": ["education", "artificial-intelligence", "privacy"]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank",
+        "type": "bank",
+        "address": "",
+        "description": "Bank transfer. Please email me for details."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "private-offline-easy-install",
+        "status": "active",
+        "name": "Make PDF Noteforge private, offline and easy to install",
+        "description": "Six months of part-time work alongside my full-time job. The amount covers my development time and the signing fees that macOS and Windows installers need.\n\nMy milestones:\n\n1. Months 1 and 2: local AI. The chat works with AI models running on the user's own computer through Ollama. Done when someone can ask questions about a PDF with no API key, no cost and no internet, and nothing leaves their computer.\n\n2. Months 3 and 4: easy install. Installers for Windows, macOS and Linux. Today the app needs Node.js and a terminal, and WSL on Windows. Done when someone can install and open it without a terminal.\n\n3. Months 5 and 6: real use. Test it with at least 20 students and researchers in India, fix what gets in their way, and release version 1.0 with a public write-up of what I learned.\n\nI will post a public progress update every quarter, such as on the FOSS United forum.",
+        "amount": 300000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": ["bank"]
+      }
+    ]
+  }
+}
